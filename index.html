@@ -582,6 +582,7 @@ form.book .btn { white-space: nowrap; }
 .tag-play .i-stop, .tag-play.on .i-play { display: none; }
 .tag-play.on .i-stop { display: inline; }
 .tag-play.on { border-color: var(--ice); box-shadow: 0 0 18px rgba(143,227,255,.35); }
+.album-btn { gap: .45em; }
 </style>
 </head>
 <body>
@@ -719,23 +720,6 @@ form.book .btn { white-space: nowrap; }
   <div class="wrap">
     <div class="rv"><span class="kicker">Upcoming</span><h2 style="margin-top:18px">Catch me <span class="chrome-text">live.</span></h2></div>
     <div class="shows-grid">
-      <article class="show rv" data-show="masq" data-ends="2026-10-31T21:00:00+05:30">
-        <template data-past><article class="event moved"><div class="media"><img src="media/show-masq-2.jpg" alt="Masquerade poster featuring DJ rxhxt" loading="lazy" style="object-position:50% 0"></div><div class="info"><span class="venue">Medai The Stage · 31 Oct 2026</span><h3>Masquerade</h3><p class="note">Halloween night for Street Cause Coimbatore.</p></div></article></template>
-        <button class="show-poster" type="button" aria-label="Open Masquerade posters"><img src="media/show-masq-1.jpg" alt="Masquerade poster 1" class="on"><img src="media/show-masq-2.jpg" alt="Masquerade poster 2"><span class="show-dots"><i class="on"></i><i></i></span></button>
-        <div class="show-info">
-          <div class="show-date"><b>31</b><span>Oct 2026</span></div>
-          <div class="show-text">
-            <span class="venue">Halloween party</span>
-            <h3>Masquerade</h3>
-            <p class="show-by">by Street Cause Coimbatore</p>
-            <ul class="show-meta">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.4 3.6 2.1-.9 1.6L11 13.4V6h2v6.4Z"/></svg><span>Sat, 31 Oct · Halloween night · 6 PM to 9 PM</span></li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg><span>Medai The Stage, Coimbatore</span></li>
-            </ul>
-            <a class="mini" href="https://www.google.com/maps/search/?api=1&amp;query=Medai+The+Stage+Coimbatore" target="_blank" rel="noopener">Directions ↗</a>
-          </div>
-        </div>
-      </article>
     </div>
     <div class="shows-empty" data-shows-empty hidden>
       <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -768,7 +752,11 @@ form.book .btn { white-space: nowrap; }
   <div class="wrap">
     <div class="rv"><span class="kicker">Live</span><h2 style="margin-top:18px">Rooms I've <span class="chrome-text">moved.</span></h2></div>
     <div class="live-grid" data-live-grid>
-      <article class="event rv" data-rotate>
+      <article class="event rv" data-rotate data-ev="masq">
+        <div class="media"><img src="media/show-masq-1.jpg" alt="Masquerade poster" class="on" style="object-position:50% 0"><img src="media/show-masq-2.jpg" alt="Masquerade poster featuring DJ rxhxt" style="object-position:50% 0" loading="lazy"><img src="media/masq-collage.jpg" alt="Masquerade collage of rxhxt at the decks" style="object-position:50% 45%" loading="lazy"><img src="media/masq-rip.jpg" alt="Rxhxt in skeleton face paint holding an R.I.P tombstone" style="object-position:50% 40%" loading="lazy"><img src="media/masq-booth.jpg" alt="Rxhxt in the booth above the Masquerade crowd" style="object-position:40% 50%" loading="lazy"><video muted loop playsinline preload="none" poster="media/masq-clip-poster.jpg"><source src="media/masq-clip.mp4" type="video/mp4"></video><span class="badge b">Halloween 2026</span><span class="show-dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="info"><span class="venue">Medai The Stage · 31 Oct 2026</span><h3>Masquerade</h3><p class="note">Halloween night for Street Cause Coimbatore.</p><button class="mini album-btn" type="button" data-album="masq">View all <span></span> ↗</button></div>
+      </article>
+      <article class="event rv" data-rotate data-ev="dusk">
         <div class="media"><img src="media/show-dusk-1.jpg" alt="Dusk and Drip poster" class="on" style="object-position:50% 0"><img src="media/show-dusk-2.jpg" alt="Dusk and Drip poster featuring DJ rxhxt" loading="lazy" style="object-position:50% 0"><img src="media/dusk-photo.jpg" alt="Rxhxt on the decks at Dusk and Drip with the crowd behind" loading="lazy" style="object-position:30% 70%"><video muted loop playsinline preload="none" poster="media/dusk-photo.jpg"><source src="media/dusk-clip.mp4" type="video/mp4"></video><span class="badge">Sundowner R&amp;B</span><span class="show-dots"><i class="on"></i><i></i><i></i></span></div>
         <div class="info"><span class="venue">Zen Lounge and Kitchen · 24 Oct 2026</span><h3>Dusk and Drip</h3><p class="note">Sundowner R&amp;B with CBEHIGH x SNRLED x CARECULTURE x SAVAGE.</p><button class="mini album-btn" type="button" data-album="dusk">View all <span></span> ↗</button></div>
       </article>
@@ -907,9 +895,11 @@ const CONFIG = {
   gallery: [
     { type: "image", src: "media/dd-p2.jpg", w: 1600, h: 1200, alt: "Rxhxt on the decks in front of the chrome rxhxt logo on the LED wall at Dusk and Drip", tag: "Dusk and Drip", ev: "dusk" },
     { type: "image", src: "media/redbull-truck-booth.jpg", w: 960, h: 1280, alt: "Rxhxt DJing from the booth on top of the Red Bull truck at FOUR 2 SCORE", tag: "Red Bull FOUR 2 SCORE", ev: "redbull" },
+    { type: "image", src: "media/masq-booth.jpg", w: 1600, h: 1067, alt: "Rxhxt in the booth above the Masquerade crowd", tag: "Masquerade", ev: "masq" },
     { type: "image", src: "media/dusk-photo.jpg", w: 720, h: 1280, alt: "Rxhxt on the decks with the Dusk and Drip crowd behind", tag: "Dusk and Drip", ev: "dusk" },
     { type: "video", src: "media/dacalty.mp4", poster: "media/dacalty-poster.jpg", w: 464, h: 832, alt: "A moment for Dacalty at Red Bull Four 2 Score", tag: "A moment for Dacalty", ev: "redbull" },
     { type: "image", src: "media/medai-halloween.jpg", w: 1280, h: 960, alt: "A masked DJ under a warm spotlight at Medai The Stage", tag: "Fright Nights Halloween 2025", ev: "fright" },
+    { type: "image", src: "media/masq-rip.jpg", w: 1067, h: 1600, alt: "Rxhxt in skeleton face paint holding an R.I.P tombstone", tag: "R.I.P", ev: "masq" },
     { type: "video", src: "media/dd-v07.mp4", poster: "media/dd-v07-poster.jpg", w: 1280, h: 720, alt: "Moving lights over the crowd with rxhxt on the screen", tag: "Lights up", ev: "dusk" },
     { type: "image", src: "media/redbull-booth.jpg", w: 960, h: 1280, alt: "Rxhxt throwing up a hand sign from the Red Bull DJ booth", tag: "FOUR 2 SCORE", ev: "redbull" },
     { type: "video", src: "media/booth-lights.mp4", poster: "media/booth-lights-poster.jpg", w: 816, h: 464, alt: "Rxhxt behind the decks at Fright Nights, the Halloween party", tag: "Fright Nights - Halloween Party", ev: "fright" },
@@ -939,6 +929,9 @@ const CONFIG = {
     { type: "video", src: "media/dd-v06.mp4", poster: "media/dd-v06-poster.jpg", w: 720, h: 1280, alt: "Packed floor at Dusk and Drip", tag: "Packed floor", ev: "dusk" },
     { type: "video", src: "media/dd-v10.mp4", poster: "media/dd-v10-poster.jpg", w: 720, h: 1280, alt: "Late night at Dusk and Drip", tag: "Late night", ev: "dusk" },
     { type: "video", src: "media/dd-v14.mp4", poster: "media/dd-v14-poster.jpg", w: 1024, h: 576, alt: "Up close in the crowd at Dusk and Drip", tag: "In the crowd", ev: "dusk" },
+    { type: "video", src: "media/masq-v1.mp4", poster: "media/masq-v1-poster.jpg", w: 1280, h: 720, alt: "Rxhxt behind the decks at Masquerade", tag: "In the booth", ev: "masq" },
+    { type: "image", src: "media/masq-collage.jpg", w: 1000, h: 1722, alt: "Masquerade collage of rxhxt at the decks", tag: "Masquerade", ev: "masq" },
+    { type: "video", src: "media/masq-v2.mp4", poster: "media/masq-v2-poster.jpg", w: 1280, h: 720, alt: "The Masquerade crowd under red and blue light", tag: "The floor", ev: "masq" },
   ],
 };
 </script>
@@ -1111,7 +1104,7 @@ const CONFIG = {
 
   /* ---------- gallery + lightbox ---------- */
   const G = CONFIG.gallery, gal = d.querySelector("[data-gallery]");
-  const EVENTS = [["all", "All"], ["dusk", "Dusk and Drip"], ["redbull", "Four 2 Score"], ["fright", "Fright Nights"], ["more", "More"]];
+  const EVENTS = [["all", "All"], ["dusk", "Dusk and Drip"], ["masq", "Masquerade"], ["redbull", "Four 2 Score"], ["fright", "Fright Nights"], ["more", "More"]];
   const PAGE = 9;
   let galKey = "all", galShown = PAGE, GV = G;
   const tabs = d.querySelector("[data-gal-tabs]"), moreBtn = d.querySelector("[data-gal-more]");
@@ -1175,6 +1168,7 @@ const CONFIG = {
       card.querySelector(".show-poster").addEventListener("click", (e) => open(k, e.currentTarget, posterList(card)));
     });
     check(); setInterval(check, 60000);
+    if (!showsSec.querySelector("[data-show]")) showsSec.querySelector("[data-shows-empty]").hidden = false;
   }
   lb.querySelector(".x").addEventListener("click", close);
   lb.querySelector(".prev").addEventListener("click", () => show(cur - 1));
@@ -1191,7 +1185,7 @@ const CONFIG = {
     const imgs = [...c.querySelectorAll(".media img")], dots = [...c.querySelectorAll(".show-dots i")]; let k = 0;
     if (imgs.length > 1 && !reduce) setInterval(() => { if (d.hidden || c.matches(":hover")) return; imgs[k].classList.remove("on"); if (dots[k]) dots[k].classList.remove("on"); k = (k + 1) % imgs.length; imgs[k].classList.add("on"); if (dots[k]) dots[k].classList.add("on"); }, 2000);
     const list = imgs.map((im) => ({ type: "image", src: im.getAttribute("src"), alt: im.alt, tag: c.querySelector("h3").textContent }))
-      .concat(G.filter((g) => g.ev === "dusk" && g.src !== "media/dusk-photo.jpg"));
+      .concat(G.filter((g) => g.ev === c.dataset.ev && !imgs.some((im) => im.getAttribute("src") === g.src)));
     c.querySelector(".media").addEventListener("click", (e) => open(k, e.currentTarget, list));
   });
   d.querySelectorAll(".event").forEach((c) => {
